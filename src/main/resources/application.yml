@@ -1,0 +1,23 @@
+server:
+  port: 8090
+
+logging:
+  level:
+    org.springframework.data.mongodb.repository.query: DEBUG
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/ecommerce
+      auto-index-creation: true
+
+application:
+  file-system:
+    folder-path: ${FILE_UPLOAD_PATH:uploads/}
+
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET}
+      expiration: 86400000
+      refresh-token:
+        expiration: 604800000
